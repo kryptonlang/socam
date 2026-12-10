@@ -73,6 +73,27 @@ $ socam repl quit
 quit
 ```
 
+## KryptOS Linux UI + Objective-K (source tree)
+
+The `src/socam/` Krypton modules also provide the KryptOS Linux UI stack,
+staged into images by kryptos-aarch64 (`ch35-socam.sh`):
+
+* `geometry.k`, `layout.k`, `dirtyrect.k`, `view.k`, `scheduler.k`, `commit.k`
+  — pure-Krypton scene/layout/damage/scheduler core.
+* `wayland_adapter.k` — `wl*` single-window API and `kapp*`/KEvent
+  multi-window API on `k:wayland` + `k:choc_linux`. Frames paint into the
+  SmackSurface buffer with `k:wayland` `fb*` helpers and upload via
+  `chocPresent`.
+* `objk_adapter.k` — binds libobjk (`k:objk_runtime`) models to views:
+  model→view text subscriptions, view→model text edits, validated action
+  connections, rooted platform attachments, and ordered teardown.
+  Objective-K apps use `okSessionRunWl` / `okSessionRunKApp` from this
+  module instead of `wlRun`/`kappRun`.
+
+Reference app: `src/examples/objk_counter.k` (compiler-generated
+Objective-K Counter model; `--smoke` for a headless-compositor check).
+Headless integration test: `src/tests/test_objk_adapter.k`.
+
 ## Status
 
 Actively scaffolding. Nothing here is stable, but everything listed above works
