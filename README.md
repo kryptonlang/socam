@@ -1,8 +1,8 @@
 # socam
 
-S**ource-Optimized Component Assistance Mechanism** — a native macOS assistance CLI and bridge for the Krypton + SmackUI stack.
+S**ource-Optimized Component Assistance Mechanism** — a native macOS assistance CLI and bridge for the Krypton + KapsuleUI stack.
 
-`socam` gives you a fast, local-only command line for working with `'.k', '.ks' and '.krh'` sources, the krypton compiler pipeline, and the broader SmackUI toolkit. No network calls, no AI back-ends; everything runs against the toolchain you have on disk.
+`socam` gives you a fast, local-only command line for working with `'.k', '.ks' and '.krh'` sources, the krypton compiler pipeline, and the broader KapsuleUI toolkit. No network calls, no AI back-ends; everything runs against the toolchain you have on disk.
 
 ## Usage
 
