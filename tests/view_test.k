@@ -33,12 +33,12 @@ just run {
 
     // root resize 200 → 300 wide: flex grows 50→150, pinright moves +100, static stays
     scene = sceneResize(scene, root, 300, 100)
-    let f1 = viewFrame(scene, flexBtn)
+    let f1 = sceneFrame(scene, flexBtn)
     assertEqual(W(f1), 150, "flex button absorbs width delta")
     assertEqual(X(f1), 10, "flex button anchored left")
-    let f2 = viewFrame(scene, pinBtn)
+    let f2 = sceneFrame(scene, pinBtn)
     assertEqual(X(f2), 250, "pinright keeps distance to right edge")
-    let f3 = viewFrame(scene, staticBtn)
+    let f3 = sceneFrame(scene, staticBtn)
     assertEqual(X(f3), 10, "MaxXMargin stays put")
 
     // nested abs rect: root(0,0) + flexBtn(10,10) + nested(2,2) = (12,12)

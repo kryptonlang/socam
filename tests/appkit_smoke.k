@@ -27,7 +27,7 @@ just run {
     let flexIdx = getField(c1, "idx")
     if sceneCount(scene) == 2 { print("appkit-smoke: scene core OK") }
     scene = sceneResize(scene, rootIdx, 520, 320)
-    if W(viewFrame(scene, flexIdx)) == 296 { print("appkit-smoke: springs OK") }
+    if W(sceneFrame(scene, flexIdx)) == 296 { print("appkit-smoke: springs OK") }
 
     // — on-screen adapter —
     let w = appkitWindow("socam — adapter smoke", 480, 320)
